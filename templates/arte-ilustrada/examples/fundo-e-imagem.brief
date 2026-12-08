@@ -1,0 +1,15 @@
+---
+template: arte-ilustrada
+formats: [grid, story]
+fundo: ./fundo.png
+imagem: ./imagem.png
+---
+// Invented copy. With no art painted yet, the background and the picture are outlined boxes;
+// the app's guide command writes the PSDs to paint them over.
+
+::titulo
+  Uma tarde inteira
+  de **estudo guiado**
+
+::texto
+  Inscrições abertas até sexta-feira.

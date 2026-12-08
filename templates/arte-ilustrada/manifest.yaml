@@ -1,0 +1,52 @@
+name: arte-ilustrada
+version: 0.1.0
+description: A post whose background and picture are painted outside Tyto — the logo, a title, the picture and a line under it over a painted background, in a feed post and a story.
+# Every face the template sets is declared, so the plugin's process can measure them (Tyto ADR
+# 0048). CircularXX is licensed: it crosses only under the manifest's `font:CircularXX`, approved
+# at install. `tests/faces.test.ts` holds this list equal to the faces the example draws.
+faces:
+  - { family: CircularXX, weight: 300 }
+  - { family: CircularXX, weight: 700 }
+fonts:
+  CircularXX: { alternatives: [Inter, Manrope, DM Sans] }
+formats: [grid, story]
+slots:
+  # The background, painted in another program at the format's size (Tyto ADR 0220): it covers
+  # the whole artwork. With no file yet the artwork draws an outlined box in its place, and the
+  # app's "guide" command writes a layered PSD to paint it over (Tyto ADR 0222). Several formats
+  # take one file each beside the cited one: `fundo.png` is read as `fundo.grid.png` and
+  # `fundo.story.png`.
+  fundo:
+    type: image
+    external:
+      kind: full
+      sizes:
+        grid: { width: 1080, height: 1350 }
+        story: { width: 1080, height: 1920 }
+  # The title over the background. A line break in the brief is a line break on the artwork.
+  titulo: { type: rich-text, required: true, max: 90 }
+  # A picture under the title, painted outside Tyto as wide as the column; whoever paints it
+  # decides its height, from the suggested one up to the template's cap.
+  imagem:
+    type: image
+    external:
+      kind: inline
+      sizes:
+        grid: { width: 920, suggestedHeight: 560 }
+        story: { width: 920, suggestedHeight: 860 }
+  # A line or two under the picture. Optional.
+  texto: { type: rich-text, max: 200 }
+  # The house's seal art, 1080 × 140, glued to the foot of the grid (TYTO-201): the signature
+  # rises by it. In the frontmatter: `selo: ./selo.png`.
+  selo: { type: image }
+# What a configuration may change (Tyto ADR 0153): the colours. `tests/values.test.ts` pins each
+# default equal to the one the code falls back to.
+values:
+  # The paper under the background, seen only where the painted art is transparent.
+  paper: { type: color, default: '#f4f1ea' }
+  titulo: { type: color, default: '#1f1f1f' }
+  texto: { type: color, default: '#3a3a3a' }
+  assinatura: { type: color, default: '#3a3a3a' }
+  # The logo's two tones: the kit's primary, then its secondary.
+  logo: { type: color, default: '#1f1f1f' }
+  logo-shade: { type: color, default: '#5a5a5a' }
