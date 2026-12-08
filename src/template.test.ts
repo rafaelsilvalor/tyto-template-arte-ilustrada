@@ -88,6 +88,24 @@ describe('arte-ilustrada', () => {
     }
   });
 
+  it('keeps the title and the painted picture in different top-level nodes', async () => {
+    // A guide puts a node in the layer of its top-level ancestor (Tyto ADR 0220): a title in
+    // the picture's group would be drawn in the guide's areas layer, not in its text layer.
+    const compiled = await frames(brief('::titulo\n  Um título\n\n::texto\n  Uma linha.'));
+
+    for (const frame of compiled.scene.artworks[0]!.frames) {
+      const owner = (name: string): number =>
+        frame.children.findIndex((child) =>
+          placed({ children: [child] }).some((node) => node.name === name),
+        );
+
+      expect(owner('external-art:imagem')).toBeGreaterThanOrEqual(0);
+      expect(owner('titulo')).toBeGreaterThanOrEqual(0);
+      expect(owner('titulo')).not.toBe(owner('external-art:imagem'));
+      expect(owner('texto')).not.toBe(owner('external-art:imagem'));
+    }
+  });
+
   it('keeps every text inside its artwork', async () => {
     const compiled = await frames(
       brief('::titulo\n  Uma tarde inteira\n  de **estudo guiado**\n\n::texto\n  Uma linha.'),

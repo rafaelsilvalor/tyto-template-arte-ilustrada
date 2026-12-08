@@ -27,7 +27,6 @@ import {
   sealed,
   signatureLine,
   grownTextIn,
-  stack,
 } from '@tyto/template-kit';
 
 import type { AssetRef, TemplateBuild, TemplateContext } from '@tyto/core';
@@ -109,13 +108,15 @@ export const build: TemplateBuild = (context: TemplateContext) => {
     ),
   );
 
-  const column = stack({
-    items: columnItems(context, ink, layout),
-    gap: GAP,
-    name: 'coluna',
-  });
-  reportOverflow(context.report, layout.columnTop + column.height, signatureCapTop - GAP);
-  children.push(at(MARGIN, layout.columnTop, column));
+  // The column's pieces are placed one under the next but each at the frame's top level, never
+  // in one group: a guide puts a node in the layer of its top-level ancestor (Tyto ADR 0220),
+  // so a group holding the painted picture would carry the title into the picture's layer.
+  let top = layout.columnTop;
+  for (const item of columnItems(context, ink, layout)) {
+    children.push(at(MARGIN, top, item));
+    top += item.height + GAP;
+  }
+  reportOverflow(context.report, top - GAP, signatureCapTop - GAP);
 
   const signature = signatureLine(
     signatureOf(context.brand),
