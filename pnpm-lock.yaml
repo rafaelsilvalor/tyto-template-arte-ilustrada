@@ -18,14 +18,14 @@ importers:
         specifier: npm:@rafaelsilvalor/tyto-core@^0.62.0
         version: '@rafaelsilvalor/tyto-core@0.62.0'
       '@tyto/house-style':
-        specifier: npm:@rafaelsilvalor/tyto-house-style@^0.9.7
-        version: '@rafaelsilvalor/tyto-house-style@0.9.7'
+        specifier: npm:@rafaelsilvalor/tyto-house-style@^0.9.8
+        version: '@rafaelsilvalor/tyto-house-style@0.9.8'
       '@tyto/plugin-api':
         specifier: npm:@rafaelsilvalor/tyto-plugin-api@^0.33.1
         version: '@rafaelsilvalor/tyto-plugin-api@0.33.1'
       '@tyto/template-kit':
-        specifier: npm:@rafaelsilvalor/tyto-template-kit@^0.30.0
-        version: '@rafaelsilvalor/tyto-template-kit@0.30.0'
+        specifier: npm:@rafaelsilvalor/tyto-template-kit@^0.31.0
+        version: '@rafaelsilvalor/tyto-template-kit@0.31.0'
       eslint:
         specifier: ^10.11.0
         version: 10.16.0
@@ -320,8 +320,8 @@ packages:
   '@rafaelsilvalor/tyto-export-html@0.10.0':
     resolution: {integrity: sha512-3KPkaNXuM6Gl+/6BujaKKGGBK2m/xfiYZo0gHPYzQ07N755WVhYUNaQzH2id/UBUSnsHrVRozK9CwRrORPd16A==, tarball: https://npm.pkg.github.com/download/@rafaelsilvalor/tyto-export-html/0.10.0/38bea98d14706e1d9ea36596eb7851d544edf3de}
 
-  '@rafaelsilvalor/tyto-house-style@0.9.7':
-    resolution: {integrity: sha512-llEKaNGKn3cQXzBC8Jo8q98borssSNjWMHWUfno/IZ3oFvduZC1RBjwNgSkq0vpC1DBVQTeFQKQ3mZFvWomByA==, tarball: https://npm.pkg.github.com/download/@rafaelsilvalor/tyto-house-style/0.9.7/93f5a60222604f11c8deb5041bb406230735c520}
+  '@rafaelsilvalor/tyto-house-style@0.9.8':
+    resolution: {integrity: sha512-6qcticJhuvk2+8rl162lLXP4WjIP+EbxgPBDmSyEqIV7jUvdqV2ZNUJYCZBvQYJUTPMNRkpQ3X0i9a/UFGoYtw==, tarball: https://npm.pkg.github.com/download/@rafaelsilvalor/tyto-house-style/0.9.8/9bc23ef1f3b680c079a6d6a55eb4206d8ee6c19f}
 
   '@rafaelsilvalor/tyto-plugin-api@0.33.1':
     resolution: {integrity: sha512-X2VwW/pUn4AUlmdVbAWvCD6t6w2DKsCGHGAmTsTYZ0jd9Etg48HYkxqNyd9roICId0gTMfJ8swj9Oe0lZ+Uq+g==, tarball: https://npm.pkg.github.com/download/@rafaelsilvalor/tyto-plugin-api/0.33.1/4101d90893367d77c3439e70dd924284f2605339}
@@ -329,8 +329,8 @@ packages:
   '@rafaelsilvalor/tyto-recipe@0.14.10':
     resolution: {integrity: sha512-jjVGcw6+U5tilwaRRn/Aalq/2saIqGFZuQ7A0Se9t6shx0LiYFdWRBJ7PQ3/iml4zfBserHvt1uUddaDoRs25Q==, tarball: https://npm.pkg.github.com/download/@rafaelsilvalor/tyto-recipe/0.14.10/3e61996a10d8915996b9fdaa3a367ea9cfd9dcce}
 
-  '@rafaelsilvalor/tyto-template-kit@0.30.0':
-    resolution: {integrity: sha512-P0XcdEP/F+WYv9N4mLQjKaLQZs2HFLGjsXkmpYdAjUXSKIBUb/h2iCiPRMrsFOIhDCWC0BvwDmhK2xZAKk9J+Q==, tarball: https://npm.pkg.github.com/download/@rafaelsilvalor/tyto-template-kit/0.30.0/e6b0a3cbeae69fa1bcea714e2b0fd0c0d81f1fa4}
+  '@rafaelsilvalor/tyto-template-kit@0.31.0':
+    resolution: {integrity: sha512-iF1vAoOr7gZM2r57luSJEyoHVgu0zACWVAIKVBgRyavWs9yl2Z1FNrQEsDm3Ch3CE6e/V8ZVcFBdTX53lYxzLg==, tarball: https://npm.pkg.github.com/download/@rafaelsilvalor/tyto-template-kit/0.31.0/df7a4b4223e95e9c96142c2153f5c6deca3c11b3}
 
   '@rafaelsilvalor/tyto-template-lang@0.8.39':
     resolution: {integrity: sha512-8PU6BhCrrN8rTDtjN9CtXsOLhQaBJwVvOdl2nfiYwBaJMX0vNkOoJB5c2x1UzQitd4TKU3slJ37vT6btkgedeg==, tarball: https://npm.pkg.github.com/download/@rafaelsilvalor/tyto-template-lang/0.8.39/bb2289f9c1192efd29a74573dfff2a4758ef6bdf}
@@ -1597,10 +1597,10 @@ snapshots:
       '@tyto/core': '@rafaelsilvalor/tyto-core@0.62.0'
       '@tyto/plugin-api': '@rafaelsilvalor/tyto-plugin-api@0.33.1'
 
-  '@rafaelsilvalor/tyto-house-style@0.9.7':
+  '@rafaelsilvalor/tyto-house-style@0.9.8':
     dependencies:
       '@tyto/core': '@rafaelsilvalor/tyto-core@0.62.0'
-      '@tyto/template-kit': '@rafaelsilvalor/tyto-template-kit@0.30.0'
+      '@tyto/template-kit': '@rafaelsilvalor/tyto-template-kit@0.31.0'
 
   '@rafaelsilvalor/tyto-plugin-api@0.33.1':
     dependencies:
@@ -1616,7 +1616,7 @@ snapshots:
       jsonc-parser: 3.3.1
       zod: 4.6.7
 
-  '@rafaelsilvalor/tyto-template-kit@0.30.0':
+  '@rafaelsilvalor/tyto-template-kit@0.31.0':
     dependencies:
       '@tyto/brief-lang': '@rafaelsilvalor/tyto-brief-lang@0.12.14'
       '@tyto/core': '@rafaelsilvalor/tyto-core@0.62.0'
